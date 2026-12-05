@@ -39,6 +39,7 @@ jobs:
             -H "Authorization: Bearer $EXPO_TOKEN" -H "Content-Type: application/json" \
             -d "$Q" > builds.json
           if jq -e '.errors' builds.json >/dev/null; then jq '.errors' builds.json; exit 1; fi
+          echo "Recent builds:"; jq -r '.data.app.byId.builds[:5][] | "  \(.createdAt) \(.platform) \(.status) \(.buildProfile) \(.id)"' builds.json
           if [ -n "$BUILD_ID" ]; then
             SEL=".id == \"$BUILD_ID\""
           else
