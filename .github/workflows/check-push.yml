@@ -1,0 +1,16 @@
+# فحص إعداد الإشعارات (هل في مفتاح FCM مربوط بـ Expo). بيطبع بس موجود/مش موجود.
+name: Check push setup
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          APP_ID: f8587c8d-f676-4f65-af2d-98a4175f1886
+        run: |
+          set -euo pipefail
+          Q='{"query":"query($id:String!){app{byId(appId:$id){androidAppCredentials(filter:{applicationIdentifier:\"cards.fastbuy.app\"}){applicationIdentifier androidFcm{id version} googleServiceAccountKeyForFcmV1{id projectIdentifier}}}}}","variables":{"id":"'"$APP_ID"'"}}'
+          curl -sS https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H "Content-Type: application/json" -d "$Q" \
+            | jq '{errors: .errors, creds: [.data.app.byId.androidAppCredentials[]? | {app: .applicationIdentifier, legacyFcm: (.androidFcm != null), fcmV1: (.googleServiceAccountKeyForFcmV1 != null), fcmProject: .googleServiceAccountKeyForFcmV1.projectIdentifier}]}'
