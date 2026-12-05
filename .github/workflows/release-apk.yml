@@ -1,44 +1,82 @@
-# نشر نسخة جديدة من تطبيق Fast Buy:
-# بيحمّل ملف الـ APK من رابط Expo، وبيعمل Release باسم FastBuy.apk
-# فالرابط الثابت دايماً: https://github.com/jbare2004-collab/fastbuy-app/releases/latest/download/FastBuy.apk
+# نشر تطبيق Fast Buy للزباين — أوتوماتيك بالكامل:
+# كل 30 دقيقة (أو يدوياً) بيسأل Expo عن آخر بناء APK ناجح للأندرويد،
+# وإذا كان جديد (ما إلو Release)، بينزّلو وبينشرو باسم FastBuy.apk.
+# الرابط الثابت للموقع: https://github.com/jbare2004-collab/fastbuy-app/releases/latest/download/FastBuy.apk
+# بيحتاج سر EXPO_TOKEN (مفتاح روبوت من Expo بصلاحية Developer).
 name: Release APK
 
 on:
+  schedule:
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
-      apk_url:
-        description: "رابط ملف الـ APK من Expo"
-        required: true
-      version:
-        description: "رقم النسخة (مثلاً 1.0.0)"
-        required: true
+      build_id:
+        description: "رقم بناء محدد من Expo (اختياري؛ الافتراضي آخر بناء ناجح)"
+        required: false
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-apk
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Download APK
+      - name: Find latest Expo build
+        id: find
         env:
-          APK_URL: ${{ inputs.apk_url }}
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          BUILD_ID: ${{ inputs.build_id }}
+          APP_ID: f8587c8d-f676-4f65-af2d-98a4175f1886
         run: |
-          case "$APK_URL" in
-            https://expo.dev/artifacts/*) ;;
-            *) echo "Only expo.dev artifact links are allowed"; exit 1 ;;
-          esac
-          curl -fL --retry 3 -o FastBuy.apk "$APK_URL"
-          ls -la FastBuy.apk
-          # لازم يكون ملف APK حقيقي (ZIP بيبلّش بـ PK)
-          head -c 2 FastBuy.apk | grep -q PK
-      - name: Publish release
+          set -euo pipefail
+          if [ -z "$EXPO_TOKEN" ]; then echo "EXPO_TOKEN secret is missing"; exit 1; fi
+          Q='{"query":"query($id:String!){app{byId(appId:$id){builds(offset:0,limit:15){id platform status appVersion createdAt buildProfile distribution gitCommitHash artifacts{buildUrl}}}}}","variables":{"id":"'"$APP_ID"'"}}'
+          curl -fsS https://api.expo.dev/graphql \
+            -H "Authorization: Bearer $EXPO_TOKEN" -H "Content-Type: application/json" \
+            -d "$Q" > builds.json
+          if jq -e '.errors' builds.json >/dev/null; then jq '.errors' builds.json; exit 1; fi
+          if [ -n "$BUILD_ID" ]; then
+            SEL=".id == \"$BUILD_ID\""
+          else
+            SEL='.platform == "ANDROID" and .status == "FINISHED" and .artifacts.buildUrl != null and (.artifacts.buildUrl | endswith(".apk"))'
+          fi
+          jq -c "[.data.app.byId.builds[] | select($SEL)] | sort_by(.createdAt) | last" builds.json > b.json
+          if [ "$(cat b.json)" = "null" ]; then echo "No matching build"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          ID=$(jq -r .id b.json); VER=$(jq -r .appVersion b.json); URL=$(jq -r .artifacts.buildUrl b.json); AT=$(jq -r .createdAt b.json)
+          TAG="v${VER}-${ID:0:8}"
+          echo "Build $ID ($VER) at $AT -> $TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"; echo "ver=$VER" >> "$GITHUB_OUTPUT"; echo "url=$URL" >> "$GITHUB_OUTPUT"; echo "at=$AT" >> "$GITHUB_OUTPUT"; echo "id=$ID" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if already released
+        id: check
+        if: steps.find.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
+          TAG: ${{ steps.find.outputs.tag }}
         run: |
-          gh release create "v$VERSION" FastBuy.apk \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Fast Buy $VERSION" \
-            --notes "Fast Buy Android app $VERSION" \
-            --latest
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Already released: $TAG"; echo "done=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download & publish
+        if: steps.find.outputs.skip != 'true' && steps.check.outputs.done != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.find.outputs.tag }}
+          VER: ${{ steps.find.outputs.ver }}
+          URL: ${{ steps.find.outputs.url }}
+          AT: ${{ steps.find.outputs.at }}
+          ID: ${{ steps.find.outputs.id }}
+        run: |
+          set -euo pipefail
+          case "$URL" in https://expo.dev/artifacts/*) ;; *) echo "Unexpected artifact URL"; exit 1 ;; esac
+          curl -fL --retry 3 -o FastBuy.apk "$URL"
+          head -c 2 FastBuy.apk | grep -q PK
+          ls -la FastBuy.apk
+          gh release create "$TAG" FastBuy.apk --repo "$GITHUB_REPOSITORY" \
+            --title "Fast Buy $VER ($(date -d "$AT" +%Y-%m-%d))" \
+            --notes "Expo build $ID" --latest
