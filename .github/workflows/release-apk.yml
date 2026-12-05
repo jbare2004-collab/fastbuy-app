@@ -1,0 +1,44 @@
+# نشر نسخة جديدة من تطبيق Fast Buy:
+# بيحمّل ملف الـ APK من رابط Expo، وبيعمل Release باسم FastBuy.apk
+# فالرابط الثابت دايماً: https://github.com/jbare2004-collab/fastbuy-app/releases/latest/download/FastBuy.apk
+name: Release APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "رابط ملف الـ APK من Expo"
+        required: true
+      version:
+        description: "رقم النسخة (مثلاً 1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+        run: |
+          case "$APK_URL" in
+            https://expo.dev/artifacts/*) ;;
+            *) echo "Only expo.dev artifact links are allowed"; exit 1 ;;
+          esac
+          curl -fL --retry 3 -o FastBuy.apk "$APK_URL"
+          ls -la FastBuy.apk
+          # لازم يكون ملف APK حقيقي (ZIP بيبلّش بـ PK)
+          head -c 2 FastBuy.apk | grep -q PK
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "v$VERSION" FastBuy.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Fast Buy $VERSION" \
+            --notes "Fast Buy Android app $VERSION" \
+            --latest
