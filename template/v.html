@@ -1,0 +1,136 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#060606}
+body{font-family:"DejaVu Sans",sans-serif;color:#fff;position:relative}
+#bg{position:absolute;inset:0;background:#060606}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+#g1{width:900px;height:900px;background:radial-gradient(circle,#ff8a00 0%,rgba(255,138,0,0) 65%)}
+#g2{width:700px;height:700px;background:radial-gradient(circle,#ffc400 0%,rgba(255,196,0,0) 65%);opacity:.35}
+#grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:60px 60px;
+  -webkit-mask-image:radial-gradient(800px 900px at 50% 45%,#000 30%,transparent 75%)}
+.abs{position:absolute;left:0;right:0}
+.tile{width:220px;height:220px;border-radius:62px;background:linear-gradient(140deg,#FFC400,#FF8A00 55%,#F06400);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 30px 90px -10px rgba(255,140,0,.6), inset 0 3px 0 rgba(255,255,255,.35);margin:0 auto}
+.h1{font-weight:700;font-size:96px;line-height:1.25;text-align:center;letter-spacing:-1px}
+.h1 .o{background:linear-gradient(90deg,#FFC400,#FF7A00);-webkit-background-clip:text;color:transparent}
+.cap{font-weight:700;font-size:62px;line-height:1.3;text-align:center}
+.cap .o{color:#FFA41A}
+#phone{position:absolute;left:190px;top:470px;width:700px;height:1400px;border-radius:92px;background:#141414;padding:20px;
+  box-shadow:0 0 0 3px #2a2a2a, 0 60px 160px -20px rgba(0,0,0,.9), 0 0 120px -30px rgba(255,140,0,.45)}
+#screen{position:relative;width:660px;height:1360px;border-radius:74px;overflow:hidden;background:#000}
+#home{position:absolute;left:0;top:0;width:660px}
+#dim{position:absolute;inset:0;background:#000;opacity:0}
+#sheet{position:absolute;left:0;width:660px;top:1360px}
+#ripple{position:absolute;width:40px;height:40px;border-radius:50%;border:5px solid #fff;opacity:0;left:154px;top:0}
+#ok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(6,6,6,.82);opacity:0}
+#ok .c{width:200px;height:200px;border-radius:50%;background:linear-gradient(140deg,#34D399,#059669);display:flex;align-items:center;justify-content:center;box-shadow:0 0 80px rgba(16,185,129,.5)}
+#ok .t{font-weight:700;font-size:50px;margin-top:36px}
+#ok .s{font-size:30px;color:rgba(255,255,255,.6);margin-top:14px}
+#notch{position:absolute;top:22px;left:50%;width:170px;height:46px;margin-left:-85px;border-radius:30px;background:#000;z-index:5}
+.chip{position:absolute;padding:18px 30px;border-radius:999px;font-weight:700;font-size:36px;background:rgba(20,20,20,.88);border:2px solid rgba(255,164,26,.55);
+  box-shadow:0 14px 40px -10px rgba(0,0,0,.8), 0 0 30px -8px rgba(255,140,0,.5);white-space:nowrap}
+.chip b{color:#FFA41A}
+.word{font-family:"Archivo Black";font-size:150px;letter-spacing:4px;line-height:1;text-align:center;
+  background:linear-gradient(90deg,#FFC400,#FF7A00);-webkit-background-clip:text;color:transparent}
+.url{display:inline-block;padding:20px 44px;border-radius:999px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:46px;font-weight:700;direction:ltr;letter-spacing:1px}
+.btn{display:inline-flex;align-items:center;gap:18px;padding:34px 80px;border-radius:999px;font-weight:700;font-size:58px;color:#111;background:linear-gradient(135deg,#FFC400,#FF8A00 60%,#F06400);
+  box-shadow:0 24px 70px -14px rgba(255,140,0,.8)}
+.badge{display:inline-flex;align-items:center;gap:16px;padding:22px 40px;border-radius:26px;font-weight:700;font-size:44px;
+  background:linear-gradient(135deg,rgba(255,196,0,.14),rgba(255,122,0,.10));border:2px solid rgba(255,164,26,.6);color:#fff}
+.badge b{color:#FFB21A}
+.pay{font-size:34px;color:rgba(255,255,255,.62);text-align:center;line-height:1.6}
+.pay b{color:#fff}
+</style></head><body>
+<div id="bg"><div id="g1" class="glow"></div><div id="g2" class="glow"></div><div id="grid"></div></div>
+
+<!-- S1 -->
+<div id="s1" class="abs" style="top:560px">
+  <div class="tile" id="t1"><svg width="170" height="170" viewBox="0 0 512 512"><path d="M325 62 L127 251 L262 251 L140 428 L378 207 L248 207 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg></div>
+  <div class="h1" style="margin-top:90px"><div id="l1">جواهرك خلصت؟</div><div id="l2"><span class="o">اشحنها بسعر الجملة</span></div></div>
+</div>
+
+<!-- captions S2/S3 -->
+<div id="c2" class="abs cap" style="top:150px"><div>كل ألعابك وتطبيقاتك</div><div><span class="o">في مكان واحد</span></div></div>
+<div id="c3" class="abs cap" style="top:150px"><div>اختر الباقة</div><div><span class="o">وادفع من رصيدك</span></div></div>
+<div id="c4" class="abs cap" style="top:150px"><div>ويصلك الشحن</div><div><span class="o">بسرعة وأمان</span></div></div>
+
+<div id="phone"><div id="screen">
+  <img id="home" src="a/home.jpg">
+  <div id="dim"></div>
+  <img id="sheet" src="a/sheet.jpg">
+  <div id="ripple"></div>
+  <div id="ok"><div class="c"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="t">تم الطلب بنجاح</div><div class="s"><span dir="ltr">100+10</span> جوهرة · فري فاير</div></div>
+</div><div id="notch"></div></div>
+
+<div class="chip" id="ch1" style="left:40px;top:760px"><b>●</b> ألعاب</div>
+<div class="chip" id="ch2" style="right:30px;top:1060px"><b>●</b> تطبيقات</div>
+<div class="chip" id="ch3" style="left:60px;top:1380px"><b>●</b> أرصدة</div>
+
+<!-- S4 -->
+<div id="s4" class="abs" style="top:430px;text-align:center">
+  <div class="tile" id="t4" style="width:250px;height:250px;border-radius:70px"><svg width="190" height="190" viewBox="0 0 512 512"><path d="M325 62 L127 251 L262 251 L140 428 L378 207 L248 207 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg></div>
+  <div class="word" id="w4" style="margin-top:70px">FAST BUY</div>
+  <div style="margin-top:46px"><span class="url" id="u4">fastbuy.cards</span></div>
+  <div style="margin-top:64px"><span class="badge" id="k4"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFB21A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>أسعار <b>جملة</b> و<b>مفرّق</b></span></div>
+  <div style="margin-top:70px"><span class="btn" id="b4">سجّل الآن
+    <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></div>
+  <div class="pay" id="p4" style="margin-top:70px">اشحن رصيدك عبر <b>شام كاش</b> و <b>Whish</b> و <b>USDT</b></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.55,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function inout(t,a,b,c,d){return Math.min(eo(p(t,a,b)),1-eio(p(t,c,d)))}
+function set(id,o,tx=0,ty=0,s=1){const e=$(id);e.style.opacity=o;e.style.transform=`translate(${tx}px,${ty}px) scale(${s})`}
+window.render=function(t){
+  // bg glows drift
+  $('g1').style.transform=`translate(${-100+Math.sin(t*.6)*120}px,${300+Math.cos(t*.5)*160}px)`;
+  $('g2').style.transform=`translate(${520+Math.cos(t*.7)*120}px,${1100+Math.sin(t*.45)*160}px)`;
+  // S1
+  const s1out=eio(p(t,2.35,2.75));
+  set('s1',1-s1out,0,-120*s1out);
+  set('t1',cl(p(t,0,.3)),0,0,back(p(t,0,.55))*(1+.03*Math.sin(t*6)));
+  set('l1',eo(p(t,.35,.8)),0,60*(1-eo(p(t,.35,.8))));
+  set('l2',eo(p(t,.8,1.25)),0,60*(1-eo(p(t,.8,1.25))));
+  // phone
+  const pin=back(p(t,2.55,3.25)), pout=eio(p(t,9.5,10.1));
+  const ph=$('phone'); ph.style.opacity=(t<2.5||t>10.1)?0:1;
+  ph.style.transform=`translateY(${(1-pin)*1500+pout*1500}px) rotate(${(1-pin)*6}deg)`;
+  // home scroll
+  $('home').style.transform=`translateY(${-eio(p(t,3.4,6.0))*30}px)`;
+  // chips
+  [['ch1',3.0],['ch2',3.25],['ch3',3.5]].forEach(([id,a])=>{const v=inout(t,a,a+.45,6.0,6.35);set(id,v,0,40*(1-v)+Math.sin(t*2+a)*8,.9+.1*v)});
+  // captions
+  [['c2',2.8,6.1,6.4],['c3',6.55,7.95,8.25],['c4',8.4,9.5,9.85]].forEach(([id,a,c,d])=>{const v=inout(t,a,a+.4,c,d);set(id,v,0,40*(1-eo(p(t,a,a+.4))))});
+  // sheet
+  const sh=eo(p(t,6.35,6.95));
+  $('dim').style.opacity=.55*sh;
+  const sheetH=1782*0.6111;
+  $('sheet').style.top=(1360-sheetH*sh)+'px';
+  // ripple on buy button
+  const rp=p(t,7.75,8.25);
+  const r=$('ripple'); const bx=287*0.6111, by=1360-sheetH+1645*0.6111;
+  r.style.left=(bx-20)+'px'; r.style.top=(by-20)+'px';
+  r.style.opacity=(t>7.75&&t<8.25)?(1-rp):0; r.style.transform=`scale(${1+rp*4})`;
+  // press effect on sheet
+  // success
+  const ok=eo(p(t,8.25,8.6)); $('ok').style.opacity=ok;
+  $('ok').querySelector('.c').style.transform=`scale(${back(p(t,8.3,8.75))})`;
+  // S4
+  const s4=t>=9.85;
+  $('s4').style.opacity=s4?1:0;
+  set('t4',eo(p(t,9.9,10.3)),0,0,back(p(t,9.9,10.45)));
+  set('w4',eo(p(t,10.2,10.6)),0,50*(1-eo(p(t,10.2,10.6))));
+  set('u4',eo(p(t,10.5,10.9)),0,40*(1-eo(p(t,10.5,10.9))));
+  set('k4',eo(p(t,10.65,11.05)),0,0,back(p(t,10.65,11.15)));
+  const pulse=t>11.5?1+.045*Math.sin((t-11.5)*7):1;
+  set('b4',eo(p(t,11.0,11.4)),0,40*(1-eo(p(t,11.0,11.4))),back(p(t,11.0,11.5))*pulse);
+  set('p4',eo(p(t,11.4,11.8)),0,30*(1-eo(p(t,11.2,11.6))));
+};
+render(0);
+</script></body></html>
