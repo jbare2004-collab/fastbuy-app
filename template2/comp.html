@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0d0d}
+body{font-family:"DejaVu Sans",sans-serif;color:#fff;position:relative}
+#glow{position:absolute;width:1400px;height:1400px;left:-160px;top:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,150,20,.30) 0%,rgba(255,120,0,.10) 38%,rgba(0,0,0,0) 68%)}
+#grain{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%)}
+.L{position:absolute;inset:0}
+.og{background:linear-gradient(100deg,#FFC400,#FF8A00 55%,#F06400);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* A: الكلمات مع الأيقونات */
+.row{position:absolute;right:120px;left:120px;height:200px;display:flex;align-items:center;gap:40px}
+.row img{width:170px;height:170px;border-radius:44px;flex-shrink:0;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.row .w{font-weight:700;font-size:120px;white-space:nowrap}
+#aEnd{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:130px}
+#streak{position:absolute;top:0;height:1920px;width:260px;background:linear-gradient(90deg,rgba(255,170,30,0),rgba(255,170,30,.35),rgba(255,170,30,0));filter:blur(10px)}
+
+/* B: جدار الأيقونات */
+#wall{position:absolute;left:-300px;right:-300px;top:330px;height:1260px;transform:rotate(-12deg)}
+.lane{position:absolute;left:0;height:280px;display:flex;gap:40px}
+.lane img{width:280px;height:280px;border-radius:66px;flex-shrink:0;box-shadow:0 20px 40px rgba(0,0,0,.55)}
+#bShade{position:absolute;inset:0;background:radial-gradient(ellipse 700px 430px at 50% 51%,rgba(13,13,13,.97) 0%,rgba(13,13,13,.9) 50%,rgba(13,13,13,.2) 85%,rgba(13,13,13,0) 100%)}
+#bTxt{position:absolute;left:190px;right:190px;top:740px;text-align:center;padding:60px 0 70px;border-radius:70px;background:rgba(13,13,13,.86);backdrop-filter:blur(18px);border:3px solid rgba(255,164,26,.45);box-shadow:0 40px 120px rgba(0,0,0,.7)}
+#bTxt .big{font:700 210px "Poppins";line-height:1;direction:ltr}
+#bTxt img{width:260px;height:260px;border-radius:64px;display:block;margin:0 auto 30px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#bTxt .nm{font-weight:700;font-size:86px;line-height:1.2;padding:0 30px}
+#bTxt .sm{font-weight:700;font-size:72px;margin-top:16px}
+
+/* C: التلفون */
+#phone{position:absolute;left:250px;top:300px;width:580px;height:1180px;border-radius:84px;background:#000;padding:18px;
+  box-shadow:0 0 0 4px #2a2a2a,0 60px 140px rgba(0,0,0,.7),0 0 160px rgba(255,140,0,.18)}
+#scr{width:100%;height:100%;border-radius:68px;overflow:hidden;position:relative}
+#scr img{position:absolute;left:0;top:0;width:544px}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:20px;padding:24px 40px;border-radius:999px;background:rgba(22,22,22,.94);
+  border:3px solid rgba(255,164,26,.6);font-weight:700;font-size:50px;white-space:nowrap;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.chip .i{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#FFC400,#FF8A00);display:flex;align-items:center;justify-content:center}
+.chip svg{width:38px;height:38px;stroke:#111;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#cT{position:absolute;left:0;right:0;top:120px;text-align:center;font-weight:700;font-size:92px}
+
+/* D: البطاقة */
+#card{position:absolute;left:190px;top:470px;width:700px;height:440px;border-radius:44px;
+  background:linear-gradient(135deg,#FFC400 0%,#FF9500 50%,#F06400 100%);box-shadow:0 60px 140px rgba(255,120,0,.35);padding:50px 56px;color:#141414}
+#card .k{font:700 44px "Poppins";letter-spacing:4px;direction:ltr;text-align:left}
+#card .v{position:absolute;left:56px;bottom:48px;font:700 120px "Poppins";direction:ltr}
+#card .s{position:absolute;right:56px;top:50px;width:96px;height:96px;border-radius:26px;background:rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+#card .s svg{width:54px;height:54px;fill:#141414}
+#card .sh{position:absolute;inset:0;border-radius:44px;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.45) 45%,rgba(255,255,255,0) 60%)}
+#card2{position:absolute;left:250px;top:430px;width:700px;height:440px;border-radius:44px;background:linear-gradient(135deg,#2a2a2a,#121212);border:2px solid #333}
+#dT{position:absolute;left:0;right:0;top:1040px;text-align:center;font-weight:700;font-size:110px;line-height:1.3}
+#dS{position:absolute;left:0;right:0;top:1360px;text-align:center;font-size:54px;color:rgba(255,255,255,.75)}
+
+/* E: الخاتمة */
+#logo{position:absolute;left:50%;top:430px;width:230px;height:230px;margin-left:-115px;border-radius:60px;box-shadow:0 0 120px rgba(255,150,0,.5)}
+#wd{position:absolute;left:0;right:0;top:720px;text-align:center;font:700 170px "Poppins";letter-spacing:6px;direction:ltr;line-height:1}
+#url{position:absolute;left:50%;top:960px;padding:26px 64px;border-radius:999px;border:3px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);font:700 62px "Poppins";direction:ltr;white-space:nowrap}
+#btn{position:absolute;left:50%;top:1150px;display:inline-flex;align-items:center;gap:20px;padding:38px 96px;border-radius:999px;font-weight:700;font-size:72px;color:#111;white-space:nowrap;
+  background:linear-gradient(135deg,#FFC400,#FF8A00 60%,#F06400);box-shadow:0 30px 90px rgba(255,140,0,.5)}
+#wa{position:absolute;left:0;right:0;top:1420px;text-align:center;font-size:46px;color:rgba(255,255,255,.82)}
+#wa span{direction:ltr;unicode-bidi:isolate;font-family:"Poppins";font-weight:700;color:#fff}
+#pay{position:absolute;left:0;right:0;top:1520px;text-align:center;font-size:38px;color:rgba(255,255,255,.6)}
+#pay b{color:#fff}
+</style></head><body>
+<div id="glow"></div>
+
+<div class="L" id="A">
+  <div id="streak"></div>
+  <div class="row" id="r1" style="top:520px"><img><span class="w"></span></div>
+  <div class="row" id="r2" style="top:760px"><img><span class="w"></span></div>
+  <div class="row" id="r3" style="top:1000px"><img><span class="w"></span></div>
+  <div id="aEnd" style="top:1280px"><span class="og" id="aEndT"></span></div>
+</div>
+
+<div class="L" id="B">
+  <div id="wall"></div>
+  <div id="bShade"></div>
+  <div id="bTxt"></div>
+</div>
+
+<div class="L" id="C">
+  <div id="cT"></div>
+  <div id="phone"><div id="scr"><img id="home"></div></div>
+  <div class="chip" id="ch1" style="top:620px;right:40px"><span class="i"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>تنفيذ سريع</div>
+  <div class="chip" id="ch2" style="top:960px;left:40px"><span class="i"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>ادفع من رصيدك</div>
+  <div class="chip" id="ch3" style="top:1300px;right:60px"><span class="i"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/></svg></span>دعم عبر واتساب</div>
+</div>
+
+<div class="L" id="D">
+  <div id="card2"></div>
+  <div id="card"><div class="k">GAMES · APPS</div><div class="s"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="v">$</div><div class="sh" id="sh"></div></div>
+  <div id="dT">أسعار <span class="og">جملة ومفرّق</span></div>
+  <div id="dS">للتجّار ولكل الزبائن</div>
+</div>
+
+<div class="L" id="E">
+  <img id="logo" src="icon.png">
+  <div id="wd"><span class="og">FAST BUY</span></div>
+  <div id="url">fastbuy.cards</div>
+  <div id="btn">سجّل الآن</div>
+  <div id="wa">للتواصل واتساب: <span>+961 81 403 099</span></div>
+  <div id="pay">اشحن رصيدك عبر <b>شام كاش</b> و <b>Whish</b> و <b>USDT</b></div>
+</div>
+
+<script>
+// ===== إعدادات فيديو اليوم (عدّلها كل يوم) =====
+window.CFG = window.CFG || {
+  rows: [["p/00.jpg","ألعابك"],["p/09.jpg","تطبيقاتك"],["p/06.jpg","بطاقاتك"]],
+  tag: "بمكان واحد",
+  wall: ["p/00.jpg","p/01.jpg","p/02.jpg","p/03.jpg","p/04.jpg","p/05.jpg","p/06.jpg","p/07.jpg","p/08.jpg","p/09.jpg","p/10.jpg","p/11.jpg"],
+  // big: نص كبير (متل +160)، أو feature: أيقونة واسم منتج اليوم
+  big: null, bigSub: null,
+  feature: {icon:"p/00.jpg", name:"شدّات ببجي", sub:"متوفر الآن"},
+  phoneTitle: ["كل شي ","من تلفونك"],
+  phone: "home_long.jpg",
+  gold: false,
+  card: {k:"GAMES · APPS", v:"$"},
+  dT: ["أسعار ","جملة ومفرّق"], dS: "للتجّار ولكل الزبائن"
+};
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const tf=(el,s)=>el.style.transform=s;
+// جدار الأيقونات: 4 خطوط
+
+const C=window.CFG;
+['r1','r2','r3'].forEach((id,i)=>{const r=$(id);r.querySelector('img').src=C.rows[i][0];r.querySelector('.w').textContent=C.rows[i][1]});
+$('aEndT').textContent=C.tag;
+$('bTxt').innerHTML = C.big ? `<div class="big"><span class="og">${C.big}</span></div><div class="sm">${C.bigSub||''}</div>`
+  : `<img src="${C.feature.icon}"><div class="nm">${C.feature.name}</div><div class="sm og" style="font-size:62px">${C.feature.sub||''}</div>`;
+$('cT').innerHTML=`${C.phoneTitle[0]}<span class="og">${C.phoneTitle[1]}</span>`;
+$('home').src=C.phone;
+$('dT').innerHTML=`${C.dT[0]}<span class="og">${C.dT[1]}</span>`; $('dS').textContent=C.dS;
+document.querySelector('#card .k').textContent=C.card.k; document.querySelector('#card .v').textContent=C.card.v;
+if(C.gold){document.querySelectorAll('.og').forEach(e=>e.style.backgroundImage='linear-gradient(100deg,#FFE27A,#FFC400 55%,#FF9F00)');
+  $('glow').style.background='radial-gradient(circle,rgba(255,200,40,.30) 0%,rgba(255,170,0,.10) 38%,rgba(0,0,0,0) 68%)';}
+let scrollMax=960; $('home').onload=()=>{scrollMax=Math.max(0,$('home').getBoundingClientRect().height-1144)};
+const wall=$('wall');
+for(let l=0;l<4;l++){const d=document.createElement('div');d.className='lane';d.style.top=(l*320)+'px';
+  for(let k=0;k<16;k++){const im=document.createElement('img');im.src=C.wall[(k*5+l*3)%C.wall.length];d.appendChild(im);}
+  wall.appendChild(d);}
+const lanes=[...document.querySelectorAll('.lane')];
+const S={A:[0,3.6],B:[3.6,7.4],C:[7.4,11.6],D:[11.6,15.2],E:[15.2,19.5]};
+function show(id,t,[a,b],fi=.3,fo=.35){const o=Math.min(P(t,a,a+fi),1-P(t,b-fo,b));$(id).style.opacity=o;$(id).style.visibility=o>0?'visible':'hidden';return o}
+function render(t){
+  $('glow').style.transform=`translate(${Math.sin(t*.5)*60}px,${Math.cos(t*.4)*80}px) scale(${1+Math.sin(t*.7)*.05})`;
+  // A
+  show('A',t,S.A,.01,.35);
+  ['r1','r2','r3'].forEach((id,i)=>{const a=.15+i*.55,e=eo(P(t,a,a+.45));const el=$(id);el.style.opacity=e;
+    tf(el,`translateX(${lerp(-220,0,e)}px)`);
+    const im=el.querySelector('img');tf(im,`scale(${lerp(.3,1,back(P(t,a+.1,a+.55)))}) rotate(${lerp(-20,0,eo(P(t,a+.1,a+.55)))}deg)`);
+    // الكلمة الحالية مضوية
+    const on=t>=a&&t<a+.55; el.querySelector('.w').className='w'+((on||t>2)?'':'');
+  });
+  const ae=back(P(t,1.9,2.4)); $('aEnd').style.opacity=cl(P(t,1.9,2.1)); tf($('aEnd'),`scale(${lerp(.5,1,ae)})`);
+  $('streak').style.left=lerp(-400,1200,P(t,1.8,2.6))+'px';
+  // B
+  show('B',t,S.B,.35,.35);
+  lanes.forEach((ln,i)=>{const dir=i%2?1:-1;const x=(i%2?-1900:-300)+dir*(t-3.6)*150;tf(ln,`translateX(${x}px)`)});
+  tf($('wall'),`rotate(-12deg) scale(${lerp(1.25,1,eo(P(t,3.6,4.6)))})`);
+  const bb=back(P(t,4.3,4.9)); tf($('bTxt'),`scale(${lerp(.4,1,bb)})`); $('bTxt').style.opacity=cl(P(t,4.3,4.5));
+  // C
+  show('C',t,S.C,.35,.35);
+  const pe=eo(P(t,7.4,8.1)); tf($('phone'),`translateY(${lerp(500,0,pe)}px) rotate(${lerp(8,-3,pe)}deg)`);
+  $('home').style.top=(-lerp(0,scrollMax,eo(P(t,8.2,11.2))))+'px';
+  tf($('cT'),`translateY(${lerp(-40,0,eo(P(t,7.6,8.1)))}px)`); $('cT').style.opacity=eo(P(t,7.6,8.1));
+  ['ch1','ch2','ch3'].forEach((id,i)=>{const a=8.4+i*.75,e=back(P(t,a,a+.45));$(id).style.opacity=cl(P(t,a,a+.2));
+    tf($(id),`scale(${lerp(.4,1,e)}) translateY(${Math.sin(t*2.4+i)*8}px)`)});
+  // D
+  show('D',t,S.D,.3,.35);
+  const ce=eo(P(t,11.6,12.4));
+  tf($('card'),`perspective(1600px) rotateY(${lerp(-80,-14,ce)+Math.sin(t*1.3)*4}deg) rotateX(${8+Math.sin(t)*3}deg) translateY(${lerp(120,0,ce)}px)`);
+  tf($('card2'),`perspective(1600px) rotateY(${lerp(-60,-22,ce)}deg) rotate(8deg)`); $('card2').style.opacity=ce*.9;
+  $('sh').style.transform=`translateX(${lerp(-700,700,P(t,12.6,13.6))}px)`;
+  const de=back(P(t,12.5,13.1)); $('dT').style.opacity=cl(P(t,12.5,12.7)); tf($('dT'),`scale(${lerp(.5,1,de)})`);
+  $('dS').style.opacity=eo(P(t,13.2,13.6));
+  // E
+  show('E',t,S.E,.3,.01);
+  const le=back(P(t,15.3,15.9)); $('logo').style.opacity=cl(P(t,15.3,15.5)); tf($('logo'),`scale(${lerp(.3,1,le)}) rotate(${lerp(-25,0,eo(P(t,15.3,15.9)))}deg)`);
+  const we=eo(P(t,15.7,16.2)); $('wd').style.opacity=we; tf($('wd'),`translateY(${lerp(50,0,we)}px)`); $('wd').style.letterSpacing=lerp(30,6,we)+'px';
+  const ue=eo(P(t,16.2,16.6)); $('url').style.opacity=ue; tf($('url'),`translateX(-50%) translateY(${lerp(40,0,ue)}px)`);
+  const be=back(P(t,16.6,17.1)); $('btn').style.opacity=cl(P(t,16.6,16.8)); tf($('btn'),`translateX(-50%) scale(${lerp(.5,1,be)*(1+(t>17.2?Math.sin((t-17.2)*6)*.035:0))})`);
+  $('wa').style.opacity=eo(P(t,17.2,17.6)); $('pay').style.opacity=eo(P(t,17.5,17.9));
+  document.body.style.filter=`brightness(${1-P(t,19.1,19.5)})`;
+}
+render(0);
+</script>
+</body></html>
