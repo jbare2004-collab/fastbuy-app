@@ -74,11 +74,20 @@ body{font-family:"DejaVu Sans",sans-serif;color:#fff;position:relative}
 #ticker{position:absolute;left:0;right:0;top:1690px;height:170px;overflow:hidden;border-top:2px solid rgba(255,164,26,.25);border-bottom:2px solid rgba(255,164,26,.25);background:rgba(20,20,20,.75)}
 #tk{position:absolute;top:20px;display:flex;gap:26px}
 #tk img{width:130px;height:130px;border-radius:32px;flex-shrink:0}
+
+/* افتتاحية سريعة (أول ثانية ونص): لازم يكون في شي قوي ظاهر من أول إطار */
+#H{position:absolute;inset:0}
+#hL1{position:absolute;left:60px;right:60px;overflow:hidden;top:300px;text-align:center;font-weight:700;font-size:118px;line-height:1.15;white-space:nowrap}
+#hIc{position:absolute;left:50%;top:520px;width:440px;height:440px;margin-left:-220px;border-radius:104px;box-shadow:0 0 0 10px rgba(255,164,26,.55),0 0 140px rgba(255,140,0,.55),0 40px 90px rgba(0,0,0,.6)}
+#hL2{position:absolute;left:60px;right:60px;overflow:hidden;padding-bottom:10px;top:1050px;text-align:center;font-weight:700;font-size:104px;line-height:1.2;white-space:nowrap}
+#hPr{position:absolute;left:50%;top:1250px;padding:22px 56px;border-radius:999px;background:linear-gradient(135deg,#FFC400,#FF8A00 60%,#F06400);color:#111;font:700 64px "Poppins";direction:ltr;white-space:nowrap}
+#hFl{position:absolute;inset:0;background:#fff;pointer-events:none}
 </style></head><body>
 <div id="dots"></div><div id="glow3"></div><div id="glow2"></div><div id="glow"></div>
 <div id="topbar"><div class="u">fastbuy.cards</div><div class="b"><span class="og">FAST BUY</span><img src="icon.png"></div></div>
 <div id="ticker"><div id="tk"></div></div>
 
+<div class="L" id="H"><div id="hL1"></div><img id="hIc"><div id="hL2"></div><div id="hPr"></div><div id="hFl"></div></div>
 <div class="L" id="A">
   <div id="streak"></div>
   <div class="row" id="r1" style="top:520px"><img><span class="w"></span></div>
@@ -130,7 +139,10 @@ window.CFG = window.CFG || {
   phone: "home_long.jpg",
   gold: false,
   card: {k:"GAMES · APPS", v:"$"},
-  dT: ["أسعار ","جملة ومفرّق"], dS: "للتجّار ولكل الزبائن"
+  dT: ["أسعار ","جملة ومفرّق"], dS: "للتجّار ولكل الزبائن",
+  // الافتتاحية السريعة: سطر سؤال + أيقونة كبيرة + سطر برتقالي (+ سعر اختياري متل "من $0.95" إذا ظاهر بالموقع)
+  hook: {l1:"بتشحن ببجي؟", l2:"بأسعار جملة ومفرّق", icon:null, price:null},
+  fast: true
 };
 </script>
 <script>
@@ -157,6 +169,14 @@ if(C.gold){document.querySelectorAll('.og').forEach(e=>e.style.backgroundImage='
 let scrollMax=960; $('home').onload=()=>{scrollMax=Math.max(0,$('home').naturalHeight*544/$('home').naturalWidth-1144)};
 
 const tk=$('tk'); for(let k=0;k<30;k++){const im=document.createElement('img');im.src=C.wall[(k*7)%C.wall.length];tk.appendChild(im);}
+const HK=C.hook||{};
+$('hL1').textContent=HK.l1||''; $('hL2').innerHTML=`<span class="og">${HK.l2||''}</span>`;
+$('hIc').src=HK.icon||(C.feature&&C.feature.icon)||C.rows[0][0];
+if(HK.price){$('hPr').textContent=HK.price}else{$('hPr').style.display='none'}
+// تصغير الخط تلقائياً لحتى السطر يساع بعرض الشاشة
+function fitW(el,max,min){let f=max;el.style.fontSize=f+'px';while(el.scrollWidth>el.clientWidth&&f>min){f-=4;el.style.fontSize=f+'px';}}
+fitW($('hL1'),118,56); fitW($('hL2'),104,52);
+if(C.gold){$('hL2').querySelector('.og').style.backgroundImage='linear-gradient(100deg,#FFE27A,#FFC400 55%,#FF9F00)'}
 const wall=$('wall');
 for(let l=0;l<4;l++){const d=document.createElement('div');d.className='lane';d.style.top=(l*320)+'px';
   for(let k=0;k<16;k++){const im=document.createElement('img');im.src=C.wall[(k*5+l*3)%C.wall.length];d.appendChild(im);}
@@ -164,7 +184,7 @@ for(let l=0;l<4;l++){const d=document.createElement('div');d.className='lane';d.
 const lanes=[...document.querySelectorAll('.lane')];
 const S={A:[0,3.6],B:[3.6,7.4],C:[7.4,11.6],D:[11.6,15.2],E:[15.2,19.5]};
 function show(id,t,[a,b],fi=.3,fo=.35){const o=Math.min(P(t,a,a+fi),1-P(t,b-fo,b));$(id).style.opacity=o;$(id).style.visibility=o>0?'visible':'hidden';return o}
-function render(t){
+function renderOld(t){
   $('tk').style.left=(-((t*120)%(156*C.wall.length)))+'px';
   $('dots').style.transform=`translate(${(t*12)%46}px,${(t*8)%46}px)`;
   $('glow2').style.transform=`scale(${1+Math.sin(t*.9)*.08})`; $('glow3').style.transform=`scale(${1+Math.cos(t*.8)*.08})`;
@@ -207,6 +227,22 @@ function render(t){
   const be=back(P(t,16.6,17.1)); $('btn').style.opacity=cl(P(t,16.6,16.8)); tf($('btn'),`translateX(-50%) scale(${lerp(.5,1,be)*(1+(t>17.2?Math.sin((t-17.2)*6)*.035:0))})`);
   $('wa').style.opacity=eo(P(t,17.2,17.6)); $('pay').style.opacity=eo(P(t,17.5,17.9));
   document.body.style.filter=`brightness(${1-P(t,19.1,19.5)})`;
+}
+
+// الخط الزمني السريع (12.6 ثانية): افتتاحية 0–1.8، وبعدها باقي المشاهد أسرع (بلا مشهد الكلمات)
+const MAP=[[1.6,3.6],[4.4,7.4],[7.4,11.6],[9.6,15.2],[12.6,19.5]];
+function mapT(T){ if(T<=MAP[0][0]) return 3.6; for(let i=1;i<MAP.length;i++){const [a,oa]=MAP[i-1],[b,ob]=MAP[i]; if(T<=b) return oa+(T-a)*(ob-oa)/(b-a);} return 19.5; }
+window.DUR = (window.CFG.fast===false) ? 19.5 : 12.6;
+function render(T){
+  if(C.fast===false){ $('H').style.visibility='hidden'; return renderOld(T); }
+  renderOld(mapT(T));
+  // الافتتاحية
+  const ho=1-P(T,1.45,1.8); $('H').style.opacity=ho; $('H').style.visibility=ho>0?'visible':'hidden';
+  const ie=eo(P(T,0,.35)); tf($('hIc'),`scale(${lerp(1.35,1,ie)*(1+Math.sin(T*9)*.012)}) rotate(${lerp(-8,0,ie)}deg)`);
+  const l1=eo(P(T,0,.3)); $('hL1').style.opacity=lerp(.55,1,l1); tf($("hL1"),`scale(${lerp(1.1,1,l1)})`);
+  const l2=back(P(T,.2,.55)); $('hL2').style.opacity=cl(P(T,.2,.3)); tf($('hL2'),`scale(${lerp(.5,1,l2)})`);
+  const pr=back(P(T,.5,.85)); $('hPr').style.opacity=cl(P(T,.5,.6)); tf($('hPr'),`translateX(-50%) scale(${lerp(.4,1,pr)})`);
+  $("hFl").style.opacity=.15*(1-P(T,0,.15));
 }
 render(0);
 </script>
